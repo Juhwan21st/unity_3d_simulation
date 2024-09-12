@@ -13,28 +13,26 @@ public class FireExtinguisherInteraction : MonoBehaviour
     private bool isExtinguisherPickedup = false; // Indicates if the fire extinguisher has been picked up
     private bool hasPinRemoved = false;   // Indicates if the pin has been removed
     private bool isHoseAimed = false;     // Indicates if the hose has been aimed
-    private bool isHandleSqueezed = false; // Indicates if the handle has been squeezed
     private bool isPlayerNear = false;    // Tracks if the player is near the extinguisher
 
     // Reference to the player's camera
     private Transform playerCamera;
 
-    // --- ADDITIONAL CODE FOR THE PARTICLE SYSTEM HERE !!! ---
-    /// Reference to the particle system for the foam spray
-
+    public ParticleSystem foamSpray; // Reference to the particle system for the foam spray
 
     // Start is called before the first frame update
     void Start()
     {
         // Find the player's camera by tag
         playerCamera = Camera.main.transform;
+        foamSpray.Stop(); // Stops the foam spray effect at the start
     }
 
     // Update is called once per frame
     void Update()
     {
         // Checklistmanager must be assigned
-        if(checklistManager != null)
+        if (checklistManager != null)
         {
             // Player can pick up the extinguisher if near and has not yet picked up
             if (isPlayerNear)
@@ -42,7 +40,7 @@ public class FireExtinguisherInteraction : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.Z) && !isExtinguisherPickedup)
                 {
                     PickUpExtinguisher(); // Call function to pick up the extinguisher
-                    Debug.Log("Find the extingushier!");
+                    Debug.Log("Find the extinguisher!");
                     checklistManager.CheckObjective(1); // Complete the first objective - "Find fire extinguisher"
                 }
             }
@@ -57,8 +55,8 @@ public class FireExtinguisherInteraction : MonoBehaviour
                     checklistManager.CheckObjective(3); // Complete the first objective - "Pull off pin"
                 }
             }
-            
-            // Player aims the hose with the C key
+
+            // Player aims the hose with the C key (you can keep this as a one-time action)
             if (Input.GetKeyDown(KeyCode.C) && hasPinRemoved && !isHoseAimed)
             {
                 AimHose();
@@ -66,15 +64,28 @@ public class FireExtinguisherInteraction : MonoBehaviour
                 checklistManager.CheckObjective(4); // Complete the first objective - "Aim the nozzle"
             }
 
-            // Player squeezes the handle with the V key, starts the spray effect
-            if (Input.GetKeyDown(KeyCode.V) && isHoseAimed && !isHandleSqueezed)
+            // Player holds the left mouse button to spray foam and releases to stop
+            if (isHoseAimed)
             {
-                SqueezeHandle();
-                Debug.Log("Squeeze the Handle");
-                checklistManager.CheckObjective(5); // Complete the first objective - "Squeeze the handle"
+                // When the player holds down the left mouse button, start the foam spray
+                if (Input.GetMouseButton(0))
+                {
+                    if (!foamSpray.isPlaying) // Only play if it's not already spraying
+                    {
+                        SqueezeHandle(); // Squeeze the handle when the spray starts
+                    }
+                }
+
+                // When the player releases the left mouse button, stop the foam spray
+                if (Input.GetMouseButtonUp(0))
+                {
+                    if (foamSpray.isPlaying) // Only stop if it's currently playing
+                    {
+                        ReleaseHandle(); // Stop the spray
+                    }
+                }
             }
         }
-        
     }
 
     void PickUpExtinguisher()
@@ -109,15 +120,23 @@ public class FireExtinguisherInteraction : MonoBehaviour
 
     void SqueezeHandle()
     {
-        // Disables the handle after squeezing, triggers the foam spray
+        // Squeeze the handle and start the spray
         Debug.Log("Squeezed the handle.");
 
         // Rotate the Lower Handle by -86 degrees along the local X axis
         ExtinguisherLowerHandle.transform.localRotation = Quaternion.Euler(-86, 0, 0);  // Rotates around X-axis by -86 degrees
 
-        isHandleSqueezed = true;
+        // Play the particle system for the foam spray
+        foamSpray.Play();
+    }
 
-        // --- ADDITIONAL LOGIC FOR THE PARTICLE EFFECT HERE !!! ---
+    void ReleaseHandle()
+    {
+        // Stop the foam spray
+        Debug.Log("Released the handle.");
+
+        // Stop the particle system for the foam spray
+        foamSpray.Stop();
     }
 
     // Detects when the player is near the extinguisher
