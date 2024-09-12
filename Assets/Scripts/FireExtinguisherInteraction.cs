@@ -10,7 +10,7 @@ public class FireExtinguisherInteraction : MonoBehaviour
     public GameObject ExtinguisherLowerHandle;
     public ChecklistManagement checklistManager;
 
-    private bool isExtinguisherPickedup = false; // Indicates if the fire extinguisher has been picked up
+    public bool isExtinguisherPickedup = false; // Indicates if the fire extinguisher has been picked up
     private bool hasPinRemoved = false;   // Indicates if the pin has been removed
     private bool isHoseAimed = false;     // Indicates if the hose has been aimed
     private bool isPlayerNear = false;    // Tracks if the player is near the extinguisher
@@ -45,7 +45,7 @@ public class FireExtinguisherInteraction : MonoBehaviour
                 }
             }
 
-            if (ChecklistManagement.backToFireScene)
+            if (checklistManager.backToFireScene)
             {
                 // Player removes the pin with the X key
                 if (Input.GetKeyDown(KeyCode.X) && isExtinguisherPickedup && !hasPinRemoved)

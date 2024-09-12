@@ -8,11 +8,11 @@ public class ChecklistManagement : MonoBehaviour
     public GameObject panel;
     public GameObject togglePrefab;
 
-    static public bool fireSpotted;
-    static public bool backToFireScene;
+    public bool fireSpotted;
+    public bool backToFireScene;
 
     private List<Toggle> toggles = new List<Toggle>();
-    private string[] objectives = { "Spot the fire", "Find fire extinguisher", "Go back to the fire scene", "Pull off pin", "Aim the nozzle", "Squeeze the handle", "Sweep the nozzle" };
+    private string[] objectives = { "Spot the fire", "Get fire extinguisher", "Go back to the fire scene", "Pull off pin", "Aim the nozzle", "Squeeze the handle", "Sweep the nozzle" };
 
     // Start is called before the first frame update
     void Start()

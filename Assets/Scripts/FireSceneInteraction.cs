@@ -6,7 +6,8 @@ public class FireSceneInteraction : MonoBehaviour
 {
 
     public ChecklistManagement checklistManager;
-
+    public FireExtinguisherInteraction fireExtinguisherInteraction;
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -25,16 +26,16 @@ public class FireSceneInteraction : MonoBehaviour
         {
             if (other.CompareTag("Player"))
             {
-                if (!ChecklistManagement.fireSpotted)
+                if (!checklistManager.fireSpotted)
                 {
-                    ChecklistManagement.fireSpotted = true;
+                    checklistManager.fireSpotted = true;
 
                     Debug.Log("Spotted the fire");
                     checklistManager.CheckObjective(0); // Complete the first objective - "Spot the fire"
                 }
-                else
+                if(checklistManager.fireSpotted && fireExtinguisherInteraction.isExtinguisherPickedup)
                 {
-                    ChecklistManagement.backToFireScene = true;
+                    checklistManager.backToFireScene = true;
 
                     Debug.Log("Came back to the fire scene");
                     checklistManager.CheckObjective(2); // Complete the first objective - "Go back to the fire scene"

@@ -37,7 +37,7 @@ public class DoorInteraction : MonoBehaviour
                     Debug.Log("First door open!");
                 }
 
-                if(ChecklistManagement.fireSpotted)
+                if(checklistManager.fireSpotted)
                 {
                     if (gameObject.CompareTag("Room2"))
                     {

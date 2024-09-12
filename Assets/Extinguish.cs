@@ -14,7 +14,7 @@ public class Extinguish : MonoBehaviour
             _fireParticleSystem.Stop();
         }
 
-        if (other.CompareTag("player"))
+        if (other.CompareTag("Player"))
         {
             // Implement end game logic here
         }

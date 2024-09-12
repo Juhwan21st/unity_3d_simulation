@@ -370,6 +370,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Room2
       objectReference: {fileID: 0}
+    - target: {fileID: 3358093943822990945, guid: 067dfa8bdc474a145bb4e8c8c5b0d605, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358093943822990945, guid: 067dfa8bdc474a145bb4e8c8c5b0d605, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358093943822990945, guid: 067dfa8bdc474a145bb4e8c8c5b0d605, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358093943822990945, guid: 067dfa8bdc474a145bb4e8c8c5b0d605, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 12.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358093943822990945, guid: 067dfa8bdc474a145bb4e8c8c5b0d605, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358093943822990945, guid: 067dfa8bdc474a145bb4e8c8c5b0d605, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.68
+      objectReference: {fileID: 0}
     - target: {fileID: 4606923821414354112, guid: 067dfa8bdc474a145bb4e8c8c5b0d605, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1204,6 +1228,7 @@ MonoBehaviour:
   ExtinguisherPin: {fileID: 1180184367}
   ExtinguisherLowerHandle: {fileID: 464776213}
   checklistManager: {fileID: 318768642}
+  isExtinguisherPickedup: 0
   foamSpray: {fileID: 911834180}
 --- !u!1001 &1879069377
 PrefabInstance:
@@ -1553,6 +1578,10 @@ PrefabInstance:
       propertyPath: checklistManager
       value: 
       objectReference: {fileID: 318768642}
+    - target: {fileID: 7525269285632311559, guid: f12e0795c1743a547889ad898eae9032, type: 3}
+      propertyPath: fireExtinguisherInteraction
+      value: 
+      objectReference: {fileID: 1597588716}
     - target: {fileID: 7602564434972636699, guid: f12e0795c1743a547889ad898eae9032, type: 3}
       propertyPath: m_Size.x
       value: 2
