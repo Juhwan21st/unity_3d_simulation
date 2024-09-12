@@ -27,14 +27,25 @@ public class DoorInteraction : MonoBehaviour
     void Update()
     {
         if(!doorOpened && isPlayerNear && Input.GetKeyDown(KeyCode.E)) {
-            doorOpened = true;
-            Destroy(doorObject);
-
             if (checklistManager != null)
             {
-                if (gameObject.CompareTag("Objective1")){
+                if (gameObject.CompareTag("Room1"))
+                {
+                    doorOpened = true;
+                    Destroy(doorObject);
+
                     Debug.Log("First door open!");
-                    checklistManager.CheckObjective(0); // Complete the first objective - "Spot the fire"
+                }
+
+                if(ChecklistManagement.fireSpotted)
+                {
+                    if (gameObject.CompareTag("Room2"))
+                    {
+                        doorOpened = true;
+                        Destroy(doorObject);
+
+                        Debug.Log("Second door open!");
+                    }
                 }
             }
         }

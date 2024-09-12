@@ -8,6 +8,7 @@ public class FireExtinguisherInteraction : MonoBehaviour
     public GameObject ExtinguisherHose_Aimed;
     public GameObject ExtinguisherPin;
     public GameObject ExtinguisherLowerHandle;
+    public ChecklistManagement checklistManager;
 
     private bool isExtinguisherPickedup = false; // Indicates if the fire extinguisher has been picked up
     private bool hasPinRemoved = false;   // Indicates if the pin has been removed
@@ -32,29 +33,48 @@ public class FireExtinguisherInteraction : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Player can pick up the extinguisher if near and has not yet picked up
-        if (isPlayerNear && Input.GetKeyDown(KeyCode.Z) && !isExtinguisherPickedup)
+        // Checklistmanager must be assigned
+        if(checklistManager != null)
         {
-            PickUpExtinguisher(); // Call function to pick up the extinguisher
-        }
+            // Player can pick up the extinguisher if near and has not yet picked up
+            if (isPlayerNear)
+            {
+                if (Input.GetKeyDown(KeyCode.Z) && !isExtinguisherPickedup)
+                {
+                    PickUpExtinguisher(); // Call function to pick up the extinguisher
+                    Debug.Log("Find the extingushier!");
+                    checklistManager.CheckObjective(1); // Complete the first objective - "Find fire extinguisher"
+                }
+            }
 
-        // Player removes the pin with the X key
-        if (Input.GetKeyDown(KeyCode.X) && isExtinguisherPickedup && !hasPinRemoved)
-        {
-            RemovePin();
-        }
+            if (ChecklistManagement.backToFireScene)
+            {
+                // Player removes the pin with the X key
+                if (Input.GetKeyDown(KeyCode.X) && isExtinguisherPickedup && !hasPinRemoved)
+                {
+                    RemovePin();
+                    Debug.Log("Removed the pin!");
+                    checklistManager.CheckObjective(3); // Complete the first objective - "Pull off pin"
+                }
+            }
+            
+            // Player aims the hose with the C key
+            if (Input.GetKeyDown(KeyCode.C) && hasPinRemoved && !isHoseAimed)
+            {
+                AimHose();
+                Debug.Log("Aimed the nozzle");
+                checklistManager.CheckObjective(4); // Complete the first objective - "Aim the nozzle"
+            }
 
-        // Player aims the hose with the C key
-        if (Input.GetKeyDown(KeyCode.C) && hasPinRemoved && !isHoseAimed)
-        {
-            AimHose();
+            // Player squeezes the handle with the V key, starts the spray effect
+            if (Input.GetKeyDown(KeyCode.V) && isHoseAimed && !isHandleSqueezed)
+            {
+                SqueezeHandle();
+                Debug.Log("Squeeze the Handle");
+                checklistManager.CheckObjective(5); // Complete the first objective - "Squeeze the handle"
+            }
         }
-
-        // Player squeezes the handle with the V key, starts the spray effect
-        if (Input.GetKeyDown(KeyCode.V) && isHoseAimed && !isHandleSqueezed)
-        {
-            SqueezeHandle();
-        }
+        
     }
 
     void PickUpExtinguisher()
