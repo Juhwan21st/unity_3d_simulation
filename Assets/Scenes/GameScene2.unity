@@ -526,7 +526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc53692fece3e204a8d5f0ec17068254, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 4
+  walkSpeed: 3
   mouseSensitivity: 2
   upDownRange: 80
   horizontalMoveInput: Horizontal
