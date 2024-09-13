@@ -1,14 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EndGameMenu : MonoBehaviour
 {
     // Reload the scene when player clicks play again
     public void PlayAgain()
     {
-        var currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-        UnityEngine.SceneManagement.SceneManager.LoadScene(currentScene.buildIndex);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // Bring up the main menu when player clicks main menu

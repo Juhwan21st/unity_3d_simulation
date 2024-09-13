@@ -117,7 +117,7 @@ GameObject:
   - component: {fileID: 1967960304900421956}
   m_Layer: 5
   m_Name: Checklist UI
-  m_TagString: Untagged
+  m_TagString: CheckList
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -219,3 +219,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panel: {fileID: 1398897602570497409}
   togglePrefab: {fileID: 3017376841843466107, guid: 2e1e7dd23e2cfad4a9b8ee205d6c4144, type: 3}
+  fireSpotted: 0
+  backToFireScene: 0

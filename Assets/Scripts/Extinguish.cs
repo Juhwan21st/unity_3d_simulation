@@ -1,13 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class Extinguish : MonoBehaviour
 {
     [SerializeField]
     public ParticleSystem _fireParticleSystem;
     public static bool allFireExtinguished = false;
-    public GameObject endGanmePrompt;
+    public GameObject endGamePrompt;
     public GameObject checkList;
 
     private static int allFires;
@@ -49,7 +50,14 @@ public class Extinguish : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            endGanmePrompt.SetActive(true);
+            endGamePrompt.SetActive(true);
+            TextMeshProUGUI endGameText = endGamePrompt.GetComponentInChildren<TextMeshProUGUI>();
+
+            if (endGameText != null)
+            {
+                endGameText.text = "Yikes! You got roasted!";
+            }
+
             checkList.SetActive(false);
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
