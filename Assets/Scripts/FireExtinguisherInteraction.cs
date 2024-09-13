@@ -9,6 +9,7 @@ public class FireExtinguisherInteraction : MonoBehaviour
     public GameObject ExtinguisherPin;
     public GameObject ExtinguisherLowerHandle;
     public ChecklistManagement checklistManager;
+    public GameObject endGamePrompt;
 
     public bool isExtinguisherPickedup = false; // Indicates if the fire extinguisher has been picked up
     private bool hasPinRemoved = false;   // Indicates if the pin has been removed
@@ -40,7 +41,6 @@ public class FireExtinguisherInteraction : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.Z) && !isExtinguisherPickedup)
                 {
                     PickUpExtinguisher(); // Call function to pick up the extinguisher
-                    Debug.Log("Find the extinguisher!");
                     checklistManager.CheckObjective(1); // Complete the first objective - "Find fire extinguisher"
                 }
             }
@@ -51,7 +51,6 @@ public class FireExtinguisherInteraction : MonoBehaviour
                 if (Input.GetKeyDown(KeyCode.X) && isExtinguisherPickedup && !hasPinRemoved)
                 {
                     RemovePin();
-                    Debug.Log("Removed the pin!");
                     checklistManager.CheckObjective(3); // Complete the first objective - "Pull off pin"
                 }
             }
@@ -60,7 +59,6 @@ public class FireExtinguisherInteraction : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.C) && hasPinRemoved && !isHoseAimed)
             {
                 AimHose();
-                Debug.Log("Aimed the nozzle");
                 checklistManager.CheckObjective(4); // Complete the first objective - "Aim the nozzle"
             }
 
@@ -73,6 +71,9 @@ public class FireExtinguisherInteraction : MonoBehaviour
                     if (!foamSpray.isPlaying) // Only play if it's not already spraying
                     {
                         SqueezeHandle(); // Squeeze the handle when the spray starts
+                        checklistManager.CheckObjective(5); // Complete the first objective - "Squeeze the handle"
+
+                        StartCoroutine(WaitAndSweep());
                     }
                 }
 
@@ -83,6 +84,14 @@ public class FireExtinguisherInteraction : MonoBehaviour
                     {
                         ReleaseHandle(); // Stop the spray
                     }
+                }
+
+                if (Extinguish.allFireExtinguished)
+                {
+                    checklistManager.CheckObjective(7); // Complete the first objective - "Fully extinguish the fire"
+                    endGamePrompt.SetActive(true);
+                    Cursor.visible = true;
+                    Cursor.lockState = CursorLockMode.None;
                 }
             }
         }
@@ -157,5 +166,11 @@ public class FireExtinguisherInteraction : MonoBehaviour
             Debug.Log("Player Left");
             isPlayerNear = false;
         }
+    }
+
+    IEnumerator WaitAndSweep()
+    {
+        yield return new WaitForSeconds(2f);
+        checklistManager.CheckObjective(6); // Complete the first objective - "Sweep the nozzle"
     }
 }

@@ -6,7 +6,7 @@ public class FirstPersonController : MonoBehaviour
 {
 
     [Header("Movement Speeds")]
-    [SerializeField] private float walkSpeed = 3.0f;
+    [SerializeField] private float walkSpeed = 5.0f;
 
     [Header("Look Sensitivity")]
     [SerializeField] private float mouseSensitivity = 2.0f;
@@ -29,6 +29,9 @@ public class FirstPersonController : MonoBehaviour
     {
         characterController = GetComponent<CharacterController>();
         mainCamera = Camera.main;
+
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
     }
 
     // Update is called once per frame
