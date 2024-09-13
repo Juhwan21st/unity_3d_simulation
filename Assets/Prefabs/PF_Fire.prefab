@@ -24284,6 +24284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _fireParticleSystem: {fileID: 198321560017527566}
   endGanmePrompt: {fileID: 0}
+  checkList: {fileID: 0}
 --- !u!1 &8421235820085248365
 GameObject:
   m_ObjectHideFlags: 0
@@ -24351,4 +24352,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _fireParticleSystem: {fileID: 198321560017527566}
-  endGanmePrompt: {fileID: 2331748785492259743, guid: 2195dbcf5c226644c934a2aa1ba3b8a8, type: 3}
+  endGanmePrompt: {fileID: 0}
+  checkList: {fileID: 0}

@@ -149,11 +149,11 @@ GameObject:
   - component: {fileID: 6421435339092049229}
   m_Layer: 5
   m_Name: EndGamePrompt
-  m_TagString: Untagged
+  m_TagString: EndGamePrompt
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1828581883443185373
 RectTransform:
   m_ObjectHideFlags: 0

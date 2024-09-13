@@ -9,6 +9,9 @@ TagManager:
   - Room2
   - Smoke
   - Fire
+  - Objective1
+  - EndGamePrompt
+  - CheckList
   layers:
   - Default
   - TransparentFX
