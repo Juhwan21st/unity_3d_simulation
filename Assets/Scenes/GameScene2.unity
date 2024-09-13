@@ -269,7 +269,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1967960304900421956, guid: e508b544109d8a4468dd6252a369718d, type: 3}
   m_PrefabInstance: {fileID: 1297869741}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 587296442}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24cb4ca78a9f51d499f5d486f5f5c2b4, type: 3}
@@ -347,6 +347,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: checkList
+      value: 
+      objectReference: {fileID: 587296442}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: endGanmePrompt
+      value: 
+      objectReference: {fileID: 462265900}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -434,6 +442,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: checkList
+      value: 
+      objectReference: {fileID: 587296442}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: endGanmePrompt
+      value: 
+      objectReference: {fileID: 462265900}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -443,6 +459,11 @@ PrefabInstance:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2214274352311116382, guid: b6e7672fa034f3f48b96f0e3952c4105, type: 3}
   m_PrefabInstance: {fileID: 1046165549}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &587296442 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3116097665809325532, guid: e508b544109d8a4468dd6252a369718d, type: 3}
+  m_PrefabInstance: {fileID: 1297869741}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &628015719
 PrefabInstance:
@@ -1103,6 +1124,26 @@ PrefabInstance:
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2393254433835371061, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: checkList
+      value: 
+      objectReference: {fileID: 587296442}
+    - target: {fileID: 2393254433835371061, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: endGanmePrompt
+      value: 
+      objectReference: {fileID: 462265900}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: checkList
+      value: 
+      objectReference: {fileID: 587296442}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: endGanmePrompt
+      value: 
+      objectReference: {fileID: 462265900}
+    - target: {fileID: 9051541668202224308, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1186,9 +1227,17 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2393254433835371061, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: endGanmePrompt
+      value: 
+      objectReference: {fileID: 462265900}
+    - target: {fileID: 2393254433835371061, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
       propertyPath: _fireParticleSystem
       value: 
       objectReference: {fileID: 1114781472}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: checkList
+      value: 
+      objectReference: {fileID: 587296442}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1266,6 +1315,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: checkList
+      value: 
+      objectReference: {fileID: 587296442}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: endGanmePrompt
+      value: 
+      objectReference: {fileID: 462265900}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1389,6 +1446,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: checkList
+      value: 
+      objectReference: {fileID: 587296442}
+    - target: {fileID: 8016448061429806671, guid: 89956e675b749204c8e10395ce2b5fb9, type: 3}
+      propertyPath: endGanmePrompt
+      value: 
+      objectReference: {fileID: 462265900}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1505,7 +1570,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1127677900930725138, guid: 130343ee7138cf64ab307efc2a6bd246, type: 3}
       propertyPath: walkSpeed
-      value: 5
+      value: 21.44
+      objectReference: {fileID: 0}
+    - target: {fileID: 2792085864980141304, guid: 130343ee7138cf64ab307efc2a6bd246, type: 3}
+      propertyPath: m_Center.y
+      value: -0.86
       objectReference: {fileID: 0}
     - target: {fileID: 5456255736707893845, guid: 130343ee7138cf64ab307efc2a6bd246, type: 3}
       propertyPath: m_LocalPosition.x
