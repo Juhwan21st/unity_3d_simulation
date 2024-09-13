@@ -12,7 +12,7 @@ public class ChecklistManagement : MonoBehaviour
     public bool backToFireScene;
 
     private List<Toggle> toggles = new List<Toggle>();
-    private string[] objectives = { "Spot the fire", "Get fire extinguisher", "Go back to the fire scene", "Pull off pin", "Aim the nozzle", "Squeeze the handle", "Sweep the nozzle" };
+    private string[] objectives = { "Spot the fire", "Grab the fire extinguisher", "Return to the fire scene", "Pull the pin", "Aim the nozzle", "Squeeze the handle", "Sweep the nozzle", "Fully extinguish the fire" };
 
     // Start is called before the first frame update
     void Start()

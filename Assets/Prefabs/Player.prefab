@@ -147,7 +147,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5456255736707893845}
   - component: {fileID: 4526897056298362501}
-  - component: {fileID: 5784507843904876675}
+  - component: {fileID: 1127677900930725138}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -197,7 +197,7 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &5784507843904876675
+--- !u!114 &1127677900930725138
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc53692fece3e204a8d5f0ec17068254, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  walkSpeed: 3
+  walkSpeed: 7
   mouseSensitivity: 2
   upDownRange: 80
   horizontalMoveInput: Horizontal
