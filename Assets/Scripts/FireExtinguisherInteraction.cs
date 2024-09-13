@@ -21,12 +21,17 @@ public class FireExtinguisherInteraction : MonoBehaviour
 
     public ParticleSystem foamSpray; // Reference to the particle system for the foam spray
 
+     public AudioClip foamSound;      
+     private AudioSource audioSource;
+
     // Start is called before the first frame update
     void Start()
     {
         // Find the player's camera by tag
         playerCamera = Camera.main.transform;
         foamSpray.Stop(); // Stops the foam spray effect at the start
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -74,6 +79,10 @@ public class FireExtinguisherInteraction : MonoBehaviour
                         checklistManager.CheckObjective(5); // Complete the first objective - "Squeeze the handle"
 
                         StartCoroutine(WaitAndSweep());
+
+                        // Play the foam sound
+                        audioSource.clip = foamSound;
+                        audioSource.Play();
                     }
                 }
 
@@ -83,6 +92,9 @@ public class FireExtinguisherInteraction : MonoBehaviour
                     if (foamSpray.isPlaying) // Only stop if it's currently playing
                     {
                         ReleaseHandle(); // Stop the spray
+
+                        // Stop the foam sound
+                        audioSource.Stop();
                     }
                 }
 
