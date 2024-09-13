@@ -12,6 +12,7 @@ TagManager:
   - Objective1
   - EndGamePrompt
   - CheckList
+  - Rug
   layers:
   - Default
   - TransparentFX
